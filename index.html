@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Converter">
+<meta name="theme-color" content="#cfd0d4">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="conv.png">
+<title>Unit Converter - by Hossein Shojaee</title>
+<style>
+:root{--body:#cfd0d4;--bezel:#2a2a2d;--lcd:#b9c5a7;--fg:#1c2416;--dim:#41503a;--err:#8a1c1c;--cap:#e8740c;--muted:#5f656e;--k:#b3b5ba;--kt:#1b1b1d;--dk:#2c2c2f;--mg:#ff00ff}
+:root.dark{--body:#2b2d33;--bezel:#101113;--lcd:#14271f;--fg:#7dffb0;--dim:#4fae7a;--err:#ff7b7b;--cap:#ff9a3c;--muted:#8b909b;--k:#4a4e58;--kt:#f1f1f3;--dk:#17181b;--mg:#c2187a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--body);font:bold 15px "Segoe UI",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);-webkit-user-select:none;user-select:none}
+main{max-width:430px;margin:auto;padding:8px}
+.bezel{background:var(--bezel);padding:6px 8px;color:#fff}
+.top{display:flex;gap:4px;align-items:center;margin-bottom:4px}.top b{flex:1;font-style:italic}
+.lcd{background:var(--lcd);color:var(--fg);border:3px inset #888;padding:4px 8px;font-family:Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.lcd input{width:100%;background:none;border:0;outline:0;color:var(--fg);font:20px Menlo,monospace}
+.s{font-size:11px;color:var(--dim)}
+#res{font-size:26px;min-height:32px}#det{font-size:11px;min-height:42px;color:var(--dim)}#dec{font-size:12px;min-height:16px;color:var(--dim)}
+.err #res,.err #det{color:var(--err)}
+button{font:inherit;border:3px outset #999;background:var(--k);color:var(--kt);min-height:44px;touch-action:manipulation}
+button:active{border-style:inset;filter:brightness(1.15)}
+.top button{font-size:10px;min-height:24px;padding:0 6px;border-width:2px}
+.dark_{background:var(--dk);color:#fff}.orange,.on{background:#f08a24;color:#fff}.red{background:#d62d2d;color:#fff}.yellow{background:#f5c400;color:#1b1b1d}.green{background:#2e7d32;color:#fff}.magenta{background:var(--mg);color:#fff}
+.row{display:flex;gap:3px;margin-top:5px;align-items:center}.row span{width:46px;font-size:10px;color:var(--cap)}
+.row button{flex:1;font-size:12px;min-height:32px;padding:0;white-space:nowrap}
+.pad{display:grid;gap:3px;margin-top:6px}
+#cpad{grid-template-columns:repeat(30,1fr)}#cpad button{grid-column:span 6;font-size:17px}
+#upad{grid-template-columns:repeat(12,1fr)}#upad button{grid-column:span 3;font-size:17px}
+#upad .w4{grid-column:span 4}
+#cats{grid-template-columns:repeat(4,1fr)}#cats button{font-size:11px;min-height:34px;padding:0}
+.hist{background:var(--lcd);color:var(--fg);border:3px inset #888;margin-top:6px;height:62px;overflow:auto;font:12px Menlo,monospace}.hist div{padding:2px 6px}
+.u{display:flex;justify-content:space-between;gap:6px;padding:6px 4px;font-size:13px}.u.on{color:#fff}
+small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:4px}
+nav{display:flex;gap:4px;margin-bottom:6px}nav button{flex:1;min-height:36px;font-size:13px}
+#conv{position:fixed;inset:0;background:#0008;display:flex;align-items:center;padding:16px}#conv>div{background:var(--body);padding:10px;width:100%;max-width:400px;margin:auto}
+[hidden]{display:none!important}
+</style></head><body data-tab="1">
+<main>
+
+<section id="p0">
+<div class="bezel"><div class="top"><b>FEET·INCH CALC</b><button class="au" onclick="auto()">AUTO</button><button class="th" onclick="theme()"></button></div>
+<div class="lcd" id="lcd"><div class="s" id="st"></div><input id="in" inputmode="none" autocomplete="off"><hr><div id="res"></div><div id="det"></div><div id="dec"></div></div></div>
+<div class="row" id="units"><span>UNIT</span></div><div class="row" id="rounds"><span>ROUND</span></div>
+<div class="pad" id="cpad"></div><div class="hist" id="h0"></div>
+<small>E-Mail: Hossein56@gmail.com - © 2026 – Free to Use and Distribute - Ver 1.00 - 12/21/2026</small>
+</section>
+
+<section id="p1" hidden>
+<div class="bezel"><div class="top"><b>UNIT·CONVERTER</b><button class="au" onclick="auto()">AUTO</button><button class="th" onclick="theme()"></button></div>
+<div class="lcd"><div class="s" id="ust"></div><input id="uin" inputmode="none" autocomplete="off"></div></div>
+<div class="pad" id="cats"></div><div class="pad" id="upad"></div><div class="hist" id="h1"></div>
+<div class="bezel" style="margin-top:6px"><b id="ut"></b><div class="lcd" id="rows"></div></div>
+<small>Tap: input unit · Hold: copy</small>
+<small>E-Mail: Hossein56@gmail.com - © 2026 – Free to Use and Distribute - Ver 1.00 - 12/22/2026</small>
+</section>
+</main>
+<div id="conv" hidden onclick="this.hidden=true"><div><div class="bezel"><b>CONVERSION</b><div class="lcd" id="crows"></div></div><small id="chint">Tap a value to copy · tap outside to close</small></div></div>
+<script src="engine.js"></script><script src="ui.js"></script>
+</body></html>

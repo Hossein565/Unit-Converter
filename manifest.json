@@ -1,0 +1,1 @@
+{"name": "Unit Converter - Hossein Shojaee", "short_name": "Converter", "start_url": "./", "display": "standalone", "background_color": "#2a2a2d", "icons": [{"src": "conv.png", "sizes": "180x180", "type": "image/png"}, {"src": "conv512.png", "sizes": "512x512", "type": "image/png"}], "id": "./"}
