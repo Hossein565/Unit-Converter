@@ -81,3 +81,9 @@ $("in").onkeydown=e=>{if(e.key==="Enter"&&$("in").value.trim())run($("in").value
 hist();style();upd();tab(+document.body.dataset.tab);paint();if(S.done)run(S.done);
 addEventListener("pagehide",()=>{S.y=scrollY;save()});scrollTo(0,S.y);
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
+/* physical keyboard */
+const box=$(+document.body.dataset.tab?"uin":"in"),isConv=box.id==="uin";
+box.onbeforeinput=e=>{if(e.data&&!(isConv?/^[\d۰-۹٠-٩.,٫ \/-]+$/:/^[\d .\/'"()+\-*×÷mcyds]+$/).test(e.data))e.preventDefault()};
+box.oninput=isConv?upd:save;
+addEventListener("keydown",e=>{if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key!=="Tab"&&document.activeElement!==box){if(e.key==="Enter")e.preventDefault();box.focus({preventScroll:true})}});
+const ready=()=>box.focus({preventScroll:true});ready();addEventListener("pageshow",ready);addEventListener("focus",ready);
