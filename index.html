@@ -37,6 +37,11 @@ nav{display:flex;gap:4px;margin-bottom:6px}nav button{flex:1;min-height:36px;fon
 #conv{position:fixed;inset:0;background:#0008;display:flex;align-items:center;padding:16px}#conv>div{background:var(--body);padding:10px;width:100%;max-width:400px;margin:auto}
 [hidden]{display:none!important}
 #upad button{font-size:21px;min-height:50px}#cats button{min-height:37px;font-size:12px}#uin{font-size:28px!important}.u{font-size:15px;padding:6px 4px}
+#h1{display:none}
+main{padding-bottom:4px}
+#p1:not([hidden]){display:flex;flex-direction:column;height:calc(100vh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom));height:calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:640px}
+#p1>.bezel:not(:first-child){flex:1;min-height:0;display:flex;flex-direction:column}
+#rows{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 </style></head><body data-tab="1">
 <main>
 

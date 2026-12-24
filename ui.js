@@ -56,12 +56,13 @@ function values(){try{const t=$("uin").value.replace(/[۰-۹]/g,c=>c.charCodeAt(
  const out=U.map(([,d])=>{if(typeof f!=="string")return v*f/d;const k={C:v+273.15,F:(v+459.67)*5/9,K:v,R:v*5/9}[f];return{C:k-273.15,F:k*9/5-459.67,K:k,R:k*9/5}[d]});
  return out.every(Number.isFinite)?out:null}catch(e){return null}}
 function upd(){const o=values(),U=CATS[S.cat];$("ust").textContent=S.cat+"  ·  INPUT: "+U[S.src][0]+($("uin").value.trim()&&!o?"  ·  incomplete / error":"");
- $("ut").textContent="ALL "+S.cat+" UNITS";$("rows").textContent="";
+ $("ut").textContent="ALL "+S.cat+" UNITS";const top=$("rows").scrollTop;$("rows").textContent="";
  U.forEach(([n],i)=>{const d=document.createElement("div");d.className="u"+(i===S.src?" on":"");d.innerHTML="<span></span><span></span>";d.firstChild.textContent=n;d.lastChild.textContent=o?fmt(o[i]):"—";
   let tm,held;d.onpointerdown=()=>{held=false;tm=setTimeout(()=>held=true,450)};d.onpointercancel=()=>clearTimeout(tm);
   d.onclick=()=>{clearTimeout(tm);if(held){o&&copy(fmt(o[i]),d.lastChild)}else{S.src=i;upd()}};$("rows").appendChild(d)});
+ $("rows").scrollTop=top;
  for(const b of $("cats").children)b.classList.toggle("on",b.textContent===S.cat);save()}
-for(const c in CATS)btn("cats",c,()=>{S.cat=c;S.src=DEF[c]||0;upd()});
+for(const c in CATS)btn("cats",c,()=>{S.cat=c;S.src=DEF[c]||0;upd();$("rows").scrollTop=0});
 const U=(t,fn,c)=>btn("upad",t,fn,c),K=t=>U(t,()=>edit("uin",t));
 const keep=()=>{if(values())S.last=[$("uin").value,S.cat,S.src]};
 const recall=a=>{$("uin").value=a[0];S.cat=a[1];S.src=a[2];upd()};
