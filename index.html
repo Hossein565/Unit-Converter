@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Converter">
+<meta name="apple-mobile-web-app-title" content="Calc">
 <meta name="theme-color" content="#cfd0d4">
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="conv.png">
-<title>Unit Converter - by Hossein Shojaee</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
+<title>Feet-Inch Calculator - by Hossein Shojaee</title>
 <style>
 :root{--body:#cfd0d4;--bezel:#2a2a2d;--lcd:#b9c5a7;--fg:#1c2416;--dim:#41503a;--err:#8a1c1c;--cap:#e8740c;--muted:#5f656e;--k:#b3b5ba;--kt:#1b1b1d;--dk:#2c2c2f;--mg:#ff00ff}
 :root.dark{--body:#2b2d33;--bezel:#101113;--lcd:#14271f;--fg:#7dffb0;--dim:#4fae7a;--err:#ff7b7b;--cap:#ff9a3c;--muted:#8b909b;--k:#4a4e58;--kt:#f1f1f3;--dk:#17181b;--mg:#c2187a}
@@ -36,13 +36,13 @@ small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top
 nav{display:flex;gap:4px;margin-bottom:6px}nav button{flex:1;min-height:36px;font-size:13px}
 #conv{position:fixed;inset:0;background:#0008;display:flex;align-items:center;padding:16px}#conv>div{background:var(--body);padding:10px;width:100%;max-width:400px;margin:auto}
 [hidden]{display:none!important}
-#upad button{font-size:21px;min-height:50px}#cats button{min-height:37px;font-size:12px}#uin{font-size:28px!important}.u{font-size:15px;padding:6px 4px}
-#h1{display:none}
 main{padding-bottom:4px}
-#p1:not([hidden]){display:flex;flex-direction:column;height:calc(100vh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom));height:calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:640px}
-#p1>.bezel:not(:first-child){flex:1;min-height:0;display:flex;flex-direction:column}
-#rows{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
-</style></head><body data-tab="1">
+#p0:not([hidden]){display:flex;flex-direction:column;min-height:calc(100vh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+#cpad{flex:1;grid-auto-rows:minmax(46px,1fr)}#cpad button{font-size:21px}
+.row button{min-height:38px}
+#cpad{grid-template-columns:repeat(60,minmax(0,1fr));column-gap:2px}#cpad button{padding:0;min-width:0;grid-column:span 12}#cpad button:first-child{grid-column:span 12!important}#cpad button:nth-child(n+2):nth-child(-n+5){grid-column:span 9!important}#cpad button:nth-child(6){grid-column:span 12}
+#cpad button:nth-child(10){background:#3f7cac;color:#fff}
+</style></head><body data-tab="0">
 <main>
 
 <section id="p0">
