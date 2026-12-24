@@ -2,6 +2,7 @@ const CATS={"LENGTH": [["Millimeter mm", 0.001], ["Centimeter cm", 0.01], ["Deci
 const $=id=>document.getElementById(id),KEY="hsCalc"+document.body.dataset.tab;
 let S={tab:0,auto:true,dark:false,mode:"fif",den:16,cat:"LENGTH",src:3,in:"",uin:"",done:"",ans:null,last:null,h0:[],h1:[],y:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+S.in=S.uin=S.done="";
 const save=()=>{S.in=$("in").value;S.uin=$("uin").value;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const MQ=matchMedia("(prefers-color-scheme: dark)");
 function paint(){const d=S.auto?MQ.matches:S.dark;document.documentElement.classList.toggle("dark",d);
